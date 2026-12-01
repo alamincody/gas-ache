@@ -1,0 +1,8 @@
+
+> build
+> npm run copy-areas && tsc -p tsconfig.json
+
+
+> copy-areas
+> node scripts/copy-areas.mjs
+

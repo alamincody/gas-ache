@@ -1,0 +1,5 @@
+PASS functions-install
+PASS functions-build
+PASS functions-test
+PASS rules-install
+PASS rules-test
