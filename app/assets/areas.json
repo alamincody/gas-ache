@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "zones": [
+    {
+      "id": "mirpur",
+      "nameEn": "Mirpur",
+      "nameBn": "মিরপুর",
+      "areas": [
+        { "id": "mirpur-1", "nameEn": "Mirpur 1", "nameBn": "মিরপুর ১" },
+        { "id": "mirpur-2", "nameEn": "Mirpur 2", "nameBn": "মিরপুর ২" },
+        { "id": "mirpur-6", "nameEn": "Mirpur 6", "nameBn": "মিরপুর ৬" },
+        { "id": "mirpur-10", "nameEn": "Mirpur 10", "nameBn": "মিরপুর ১০" },
+        { "id": "mirpur-11", "nameEn": "Mirpur 11", "nameBn": "মিরপুর ১১" },
+        { "id": "mirpur-12", "nameEn": "Mirpur 12", "nameBn": "মিরপুর ১২" },
+        { "id": "mirpur-14", "nameEn": "Mirpur 14", "nameBn": "মিরপুর ১৪" },
+        { "id": "pallabi", "nameEn": "Pallabi", "nameBn": "পল্লবী" },
+        { "id": "kazipara", "nameEn": "Kazipara", "nameBn": "কাজীপাড়া" },
+        { "id": "shewrapara", "nameEn": "Shewrapara", "nameBn": "শেওড়াপাড়া" },
+        { "id": "agargaon", "nameEn": "Agargaon", "nameBn": "আগারগাঁও" }
+      ]
+    },
+    {
+      "id": "mohammadpur-dhanmondi",
+      "nameEn": "Mohammadpur & Dhanmondi",
+      "nameBn": "মোহাম্মদপুর ও ধানমন্ডি",
+      "areas": [
+        { "id": "mohammadpur", "nameEn": "Mohammadpur", "nameBn": "মোহাম্মদপুর" },
+        { "id": "adabor", "nameEn": "Adabor", "nameBn": "আদাবর" },
+        { "id": "shyamoli", "nameEn": "Shyamoli", "nameBn": "শ্যামলী" },
+        { "id": "kalyanpur", "nameEn": "Kalyanpur", "nameBn": "কল্যাণপুর" },
+        { "id": "lalmatia", "nameEn": "Lalmatia", "nameBn": "লালমাটিয়া" },
+        { "id": "dhanmondi", "nameEn": "Dhanmondi", "nameBn": "ধানমন্ডি" },
+        { "id": "jigatola", "nameEn": "Jigatola", "nameBn": "জিগাতলা" },
+        { "id": "kalabagan", "nameEn": "Kalabagan", "nameBn": "কলাবাগান" },
+        { "id": "hazaribagh", "nameEn": "Hazaribagh", "nameBn": "হাজারীবাগ" }
+      ]
+    },
+    {
+      "id": "uttara",
+      "nameEn": "Uttara & North",
+      "nameBn": "উত্তরা ও উত্তর ঢাকা",
+      "areas": [
+        { "id": "uttara", "nameEn": "Uttara", "nameBn": "উত্তরা" },
+        { "id": "dakshinkhan", "nameEn": "Dakshinkhan", "nameBn": "দক্ষিণখান" },
+        { "id": "uttarkhan", "nameEn": "Uttarkhan", "nameBn": "উত্তরখান" },
+        { "id": "khilkhet", "nameEn": "Khilkhet", "nameBn": "খিলক্ষেত" },
+        { "id": "nikunja", "nameEn": "Nikunja", "nameBn": "নিকুঞ্জ" },
+        { "id": "tongi", "nameEn": "Tongi", "nameBn": "টঙ্গী" }
+      ]
+    },
+    {
+      "id": "gulshan-badda",
+      "nameEn": "Gulshan & Badda",
+      "nameBn": "গুলশান ও বাড্ডা",
+      "areas": [
+        { "id": "gulshan", "nameEn": "Gulshan", "nameBn": "গুলশান" },
+        { "id": "banani", "nameEn": "Banani", "nameBn": "বনানী" },
+        { "id": "baridhara", "nameEn": "Baridhara", "nameBn": "বারিধারা" },
+        { "id": "badda", "nameEn": "Badda", "nameBn": "বাড্ডা" },
+        { "id": "cantonment", "nameEn": "Cantonment", "nameBn": "ক্যান্টনমেন্ট" },
+        { "id": "mohakhali", "nameEn": "Mohakhali", "nameBn": "মহাখালী" }
+      ]
+    },
+    {
+      "id": "tejgaon",
+      "nameEn": "Tejgaon & Moghbazar",
+      "nameBn": "তেজগাঁও ও মগবাজার",
+      "areas": [
+        { "id": "tejgaon", "nameEn": "Tejgaon", "nameBn": "তেজগাঁও" },
+        { "id": "farmgate", "nameEn": "Farmgate", "nameBn": "ফার্মগেট" },
+        { "id": "moghbazar", "nameEn": "Moghbazar", "nameBn": "মগবাজার" },
+        { "id": "malibagh", "nameEn": "Malibagh", "nameBn": "মালিবাগ" },
+        { "id": "shantinagar", "nameEn": "Shantinagar", "nameBn": "শান্তিনগর" }
+      ]
+    },
+    {
+      "id": "khilgaon-rampura",
+      "nameEn": "Khilgaon & Rampura",
+      "nameBn": "খিলগাঁও ও রামপুরা",
+      "areas": [
+        { "id": "khilgaon", "nameEn": "Khilgaon", "nameBn": "খিলগাঁও" },
+        { "id": "bashabo", "nameEn": "Bashabo", "nameBn": "বাসাবো" },
+        { "id": "rampura", "nameEn": "Rampura", "nameBn": "রামপুরা" },
+        { "id": "banasree", "nameEn": "Banasree", "nameBn": "বনশ্রী" },
+        { "id": "mugda", "nameEn": "Mugda", "nameBn": "মুগদা" }
+      ]
+    },
+    {
+      "id": "old-dhaka",
+      "nameEn": "Motijheel & Old Dhaka",
+      "nameBn": "মতিঝিল ও পুরান ঢাকা",
+      "areas": [
+        { "id": "motijheel", "nameEn": "Motijheel", "nameBn": "মতিঝিল" },
+        { "id": "wari", "nameEn": "Wari", "nameBn": "ওয়ারী" },
+        { "id": "sutrapur", "nameEn": "Sutrapur", "nameBn": "সূত্রাপুর" },
+        { "id": "lalbagh", "nameEn": "Lalbagh", "nameBn": "লালবাগ" },
+        { "id": "chawkbazar", "nameEn": "Chawkbazar", "nameBn": "চকবাজার" },
+        { "id": "azimpur", "nameEn": "Azimpur", "nameBn": "আজিমপুর" },
+        { "id": "kamrangirchar", "nameEn": "Kamrangirchar", "nameBn": "কামরাঙ্গীরচর" }
+      ]
+    },
+    {
+      "id": "jatrabari",
+      "nameEn": "Jatrabari & Demra",
+      "nameBn": "যাত্রাবাড়ী ও ডেমরা",
+      "areas": [
+        { "id": "jatrabari", "nameEn": "Jatrabari", "nameBn": "যাত্রাবাড়ী" },
+        { "id": "demra", "nameEn": "Demra", "nameBn": "ডেমরা" }
+      ]
+    }
+  ]
+}

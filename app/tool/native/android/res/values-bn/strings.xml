@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">গ্যাস আছে?</string>
+    <string name="alert_channel_name">গ্যাস ও বিদ্যুতের অ্যালার্ট</string>
+    <string name="alert_channel_description">অনুসরণ করা এলাকায় গ্যাস বা বিদ্যুৎ এলে বা চলে গেলে</string>
+    <string name="widget_description">বাসার এলাকার গ্যাসের অবস্থা, এক চাপে রিপোর্ট</string>
+    <string name="widget_open_app">এলাকা বেছে নিতে অ্যাপটি খুলুন</string>
+    <string name="widget_gas">গ্যাস</string>
+    <string name="widget_refresh">রিফ্রেশ</string>
+</resources>

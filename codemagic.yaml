@@ -1,0 +1,56 @@
+# Builds the iPhone app on Codemagic's Macs and uploads it to TestFlight.
+# Setup steps are in docs/DEPLOY.md (section "iPhone / App Store").
+workflows:
+  ios-release:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: GasAche ASC key # the name you give the API key in Codemagic
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.gasache.app
+      groups:
+        - gas_ache # variables: SUPPORT_EMAIL, ADMOB_REWARDED_IOS, GAD_APP_ID_IOS
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: "v*"
+    scripts:
+      - name: Prepare iOS project
+        script: |
+          cd app
+          flutter create --org com.gasache --project-name gas_ache --platforms android,ios .
+          if [ -f test/widget_test.dart ] && grep -q MyApp test/widget_test.dart; then rm test/widget_test.dart; fi
+          python3 tool/prepare_platforms.py
+          flutter pub get
+          dart run flutter_launcher_icons
+          if [ -n "${GAD_APP_ID_IOS:-}" ]; then
+            /usr/libexec/PlistBuddy -c "Set :GADApplicationIdentifier $GAD_APP_ID_IOS" ios/Runner/Info.plist
+          fi
+      - name: Tests
+        script: |
+          cd app
+          flutter analyze
+          flutter test
+      - name: Code signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          cd app
+          DEFINES=""
+          [ -n "${SUPPORT_EMAIL:-}" ] && DEFINES="$DEFINES --dart-define=SUPPORT_EMAIL=$SUPPORT_EMAIL"
+          [ -n "${ADMOB_REWARDED_IOS:-}" ] && DEFINES="$DEFINES --dart-define=ADMOB_REWARDED_IOS=$ADMOB_REWARDED_IOS"
+          flutter build ipa --release $DEFINES \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - app/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

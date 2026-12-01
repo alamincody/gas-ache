@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Gas Ache? security rules.
+//
+// The app can only READ public status data. Every write goes through Cloud
+// Functions (submitReport, publishNotice, deleteNotice), which run with admin
+// rights after validating input, enforcing rate limits and checking App Check.
+// Raw reports, rate limits and anything not listed here are never readable.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Caps how many documents one query may return, so nobody can bulk-download.
+    function limitAtMost(n) {
+      return request.query.limit != null && request.query.limit <= n;
+    }
+
+    // Live status per area: { areaId, gas: {...}, power: {...} }
+    match /areaStatus/{areaId} {
+      allow get: if signedIn();
+      allow list: if signedIn() && limitAtMost(100);
+      allow write: if false;
+    }
+
+    // Hourly report counts per area, used for the 24-hour timeline.
+    match /areaHistory/{docId} {
+      allow get: if signedIn();
+      allow list: if signedIn() && limitAtMost(48);
+      allow write: if false;
+    }
+
+    // Official notices typed in by an admin.
+    match /notices/{noticeId} {
+      allow get: if signedIn();
+      allow list: if signedIn() && limitAtMost(50);
+      allow write: if false;
+    }
+
+    // Sponsor cards, edited by the owner in the Firebase console.
+    match /sponsors/{sponsorId} {
+      allow get: if signedIn();
+      allow list: if signedIn() && limitAtMost(10);
+      allow write: if false;
+    }
+
+    // Everything else (reports, rateLimits, ...) is server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "gas-ache-functions",
+  "private": true,
+  "description": "Cloud Functions for Gas Ache?: report intake, area status, alerts and official notices.",
+  "main": "lib/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "copy-areas": "node scripts/copy-areas.mjs",
+    "build": "npm run copy-areas && tsc -p tsconfig.json",
+    "typecheck": "npm run copy-areas && tsc -p tsconfig.json --noEmit",
+    "test": "npm run copy-areas && vitest run",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

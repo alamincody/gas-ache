@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to save logs and the generated android/ios folders
+
+jobs:
+  backend:
+    name: Backend (functions + rules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build and test
+        run: bash ci/backend_ci.sh
+        env:
+          LOGS: ${{ runner.temp }}/logs
+      - name: Save logs
+        if: always()
+        run: bash ci/save_logs.sh ci-logs-backend
+        env:
+          LOGS: ${{ runner.temp }}/logs
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  app:
+    name: Flutter app (analyze, test, build Android)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Firebase config from secrets (optional)
+        env:
+          FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          if [ -n "$FIREBASE_OPTIONS_DART_B64" ]; then echo "$FIREBASE_OPTIONS_DART_B64" | base64 -d > app/lib/firebase_options.dart; fi
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then mkdir -p app/android/app && echo "$GOOGLE_SERVICES_JSON_B64" | base64 -d > app/android/app/google-services.json; fi
+
+      - name: Upload keystore from secrets (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p app/android
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+            {
+              echo "storeFile=$RUNNER_TEMP/upload-keystore.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > app/android/key.properties
+          fi
+
+      - name: Analyze, test and build
+        run: bash ci/app_ci.sh
+        env:
+          LOGS: ${{ runner.temp }}/logs
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
+          ADMOB_REWARDED_ANDROID: ${{ vars.ADMOB_REWARDED_ANDROID }}
+          ORG_GRADLE_PROJECT_ADMOB_APP_ID_ANDROID: ${{ vars.ADMOB_APP_ID_ANDROID }}
+
+      - name: Upload Android builds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          if-no-files-found: ignore
+          path: |
+            app/build/app/outputs/flutter-apk/app-release.apk
+            app/build/app/outputs/bundle/release/app-release.aab
+
+      - name: Save generated android/ios folders to the repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          git add app/android app/ios app/pubspec.lock app/.metadata
+          # Never commit files that came from secrets.
+          git reset -q -- app/android/key.properties app/android/app/google-services.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git -c user.name="gas-ache-ci" -c user.email="ci@users.noreply.github.com" commit -m "Add generated platform folders [skip ci]"
+            git push
+          fi
+
+      - name: Save logs
+        if: always()
+        run: bash ci/save_logs.sh ci-logs-app
+        env:
+          LOGS: ${{ runner.temp }}/logs
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
