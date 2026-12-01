@@ -121,7 +121,8 @@ class _SearchHeader extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return ColoredBox(
+    return SizedBox.expand(
+      child: ColoredBox(
       color: background,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -130,6 +131,7 @@ class _SearchHeader extends SliverPersistentHeaderDelegate {
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(hintText: hint, prefixIcon: const Icon(Icons.search_rounded)),
         ),
+      ),
       ),
     );
   }

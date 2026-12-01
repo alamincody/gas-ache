@@ -78,6 +78,7 @@ abstract class S {
   String get reportSent;
   String cooldown(int minutes);
   String get addArea;
+  String get addAreaShort;
   String followLimit(int max);
   String get latestNotice;
   String get pullToRefresh;
@@ -277,6 +278,8 @@ class _Bn extends S {
   String cooldown(int minutes) => 'আবার রিপোর্ট করতে ${n(minutes)} মিনিট অপেক্ষা করুন';
   @override
   String get addArea => 'আরেকটি এলাকা অনুসরণ করুন';
+  @override
+  String get addAreaShort => 'এলাকা যোগ করুন';
   @override
   String followLimit(int max) => 'সর্বোচ্চ ${n(max)}টি এলাকা অনুসরণ করা যায়।';
   @override
@@ -551,6 +554,8 @@ class _En extends S {
   String cooldown(int minutes) => 'You can report again in $minutes min';
   @override
   String get addArea => 'Follow another area';
+  @override
+  String get addAreaShort => 'Add area';
   @override
   String followLimit(int max) => 'You can follow up to $max areas.';
   @override

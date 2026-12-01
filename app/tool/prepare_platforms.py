@@ -100,7 +100,7 @@ def android() -> None:
             '        create("release") {\n'
             '            val keyFile = rootProject.file("key.properties")\n'
             "            if (keyFile.exists()) {\n"
-            "                val props = java.util.Properties()\n"
+            "                val props = Properties()\n"
             "                keyFile.inputStream().use { props.load(it) }\n"
             '                storeFile = file(props.getProperty("storeFile"))\n'
             '                storePassword = props.getProperty("storePassword")\n'
@@ -129,6 +129,9 @@ def android() -> None:
     if not has_gs:
         # Without the json the plugin fails the build, so keep it off.
         g = re.sub(r'\n\s*id\("com\.google\.gms\.google-services"\)[^\n]*', "", g)
+    g = g.replace("java.util.Properties()", "Properties()")
+    if "import java.util.Properties" not in g:
+        g = "import java.util.Properties\n\n" + g
     write(gradle, g)
 
     settings = root / "settings.gradle.kts"

@@ -107,7 +107,7 @@ class DiaryPage extends ConsumerWidget {
                   children: [
                     Icon(Icons.lock_outline_rounded, size: 14, color: text.bodySmall?.color),
                     const SizedBox(width: 6),
-                    Text(s.diaryPrivacy, style: text.bodySmall),
+                    Flexible(child: Text(s.diaryPrivacy, style: text.bodySmall, textAlign: TextAlign.center)),
                   ],
                 ),
               ],

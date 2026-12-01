@@ -136,9 +136,11 @@ class _NoticeEditorPageState extends ConsumerState<NoticeEditorPage> {
         );
       },
     );
-    if (picked != null) setState(() => _areas
-      ..clear()
-      ..addAll(picked));
+    if (picked != null) {
+      setState(() => _areas
+        ..clear()
+        ..addAll(picked));
+    }
   }
 
   @override

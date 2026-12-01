@@ -216,4 +216,73 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('সেটিংস'), findsOneWidget);
   });
+
+  group('every screen renders without overflow', () {
+    final busy = {
+      'mirpur-10': AreaStatus(areaId: 'mirpur-10', gas: st(ReportState.low, confirmations: 2), power: st(ReportState.nai, confirmations: 12)),
+      'uttara': AreaStatus(areaId: 'uttara', gas: st(ReportState.nai), power: st(ReportState.ache)),
+    };
+    final notice = Notice(
+      id: 'n1',
+      source: NoticeSource.titas,
+      utility: Utility.gas,
+      areaIds: const ['mirpur-10', 'uttara', 'pallabi', 'mirpur-1', 'mirpur-2', 'kazipara'],
+      startsAt: now.subtract(const Duration(hours: 1)),
+      endsAt: now.add(const Duration(days: 2)),
+      summaryBn: 'জরুরি পাইপলাইন মেরামতের জন্য সকাল ১০টা থেকে রাত ৮টা পর্যন্ত গ্যাস সরবরাহ বন্ধ থাকবে। পার্শ্ববর্তী এলাকায় গ্যাসের চাপ কম থাকতে পারে।',
+      summaryEn: 'Gas supply will be off from 10 am to 8 pm for emergency pipeline repair. Nearby areas may have low pressure.',
+      sourceUrl: 'https://titasgas.org.bd/notice/1',
+      createdAt: now,
+    );
+
+    Future<void> walk(WidgetTester tester, String lang) async {
+      await pumpApp(tester, prefs: {...onboardedEn, 'lang': lang}, statuses: busy, notices: [notice]);
+      final bn = lang == 'bn';
+      for (final tab in bn ? ['ঢাকা', 'ডায়েরি', 'নোটিশ', 'হোম'] : ['Dhaka', 'Diary', 'Notices', 'Home']) {
+        await tester.tap(find.text(tab));
+        await tester.pumpAndSettle();
+      }
+      // Report sheet
+      await tester.tap(find.text(bn ? 'এখনকার অবস্থা জানান' : 'Report what you see'));
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(20, 40));
+      await tester.pumpAndSettle();
+      // Area detail with timeline and notices
+      await tester.tap(find.text(bn ? 'উত্তরা' : 'Uttara').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(BackButton), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      // Settings
+      await tester.tap(find.byTooltip(bn ? 'সেটিংস' : 'Settings'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      // Area picker (follow mode)
+      await tester.tap(find.text(bn ? 'এলাকা যোগ করুন' : 'Add area'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(CustomScrollView).last, const Offset(0, -1500));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('in Bangla', (tester) => walk(tester, 'bn'));
+    testWidgets('in English', (tester) => walk(tester, 'en'));
+    testWidgets('in Bangla with large text (130%)', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await walk(tester, 'bn');
+    });
+    testWidgets('onboarding in Bangla with large text', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpApp(tester);
+      await tester.tap(find.text('বাংলা'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('পল্লবী'));
+      await tester.pumpAndSettle();
+      expect(find.text('গ্যাস এলেই জানিয়ে দেব'), findsOneWidget);
+    });
+  });
 }

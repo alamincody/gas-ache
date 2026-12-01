@@ -88,7 +88,7 @@ class _BoardPageState extends ConsumerState<BoardPage> {
                   sliver: SliverGrid(
                     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent: 220,
-                      mainAxisExtent: 92,
+                      mainAxisExtent: 104,
                       crossAxisSpacing: 10,
                       mainAxisSpacing: 10,
                     ),

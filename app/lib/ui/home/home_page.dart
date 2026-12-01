@@ -62,7 +62,7 @@ class HomePage extends ConsumerWidget {
               trailing: TextButton.icon(
                 onPressed: () => _addArea(context, ref),
                 icon: const Icon(Icons.add_rounded, size: 20),
-                label: Text(s.addArea),
+                label: Text(s.addAreaShort, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
             ),
             for (final id in settings.followed)

@@ -24,7 +24,7 @@ class SectionHeader extends StatelessWidget {
               child: Text(title, style: text.titleMedium),
             ),
           ),
-          ?trailing,
+          if (trailing != null) ...[const SizedBox(width: 8), Flexible(child: trailing!)],
         ],
       ),
     );
