@@ -14,6 +14,16 @@ run() {
   echo "::group::$name"
   if "$@" > "$LOGS/$name.log" 2>&1; then
     echo "PASS $name" | tee -a "$LOGS/summary.txt"
+  elif [[ "$name" == build-* ]] && grep -qE "status code (429|5[0-9][0-9])|Could not GET|Connection reset|timed out" "$LOGS/$name.log"; then
+    # Package servers sometimes rate-limit CI machines; wait and try once more.
+    echo "RETRY $name (network)" | tee -a "$LOGS/summary.txt"
+    sleep 90
+    if "$@" > "$LOGS/$name.log" 2>&1; then
+      echo "PASS $name" | tee -a "$LOGS/summary.txt"
+    else
+      echo "FAIL $name" | tee -a "$LOGS/summary.txt"
+      status=1
+    fi
   else
     echo "FAIL $name" | tee -a "$LOGS/summary.txt"
     status=1
