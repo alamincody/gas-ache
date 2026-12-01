@@ -281,7 +281,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'পল্লবী');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('পল্লবী'));
+      await tester.tap(find.widgetWithText(ListTile, 'পল্লবী'));
       await tester.pumpAndSettle();
       expect(find.text('গ্যাস এলেই জানিয়ে দেব'), findsOneWidget);
     });
