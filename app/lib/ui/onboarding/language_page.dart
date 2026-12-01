@@ -85,10 +85,16 @@ class _LangButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           child: Row(
             children: [
-              Text(label, style: text.titleLarge?.copyWith(color: fg)),
+              Flexible(child: Text(label, style: text.titleLarge?.copyWith(color: fg), maxLines: 1)),
               const SizedBox(width: 10),
-              Text(sub, style: text.bodyMedium?.copyWith(color: fg.withValues(alpha: 0.6))),
-              const Spacer(),
+              Expanded(
+                child: Text(
+                  sub,
+                  style: text.bodyMedium?.copyWith(color: fg.withValues(alpha: 0.6)),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               Icon(Icons.arrow_forward_rounded, color: fg),
             ],
           ),

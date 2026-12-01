@@ -34,9 +34,13 @@ class StatusPill extends StatelessWidget {
         children: [
           Icon(stateIcon(state), size: dense ? 14 : 16, color: p.fg(state)),
           const SizedBox(width: 4),
-          Text(
-            s.stateShort(utility, state),
-            style: (dense ? text.labelMedium : text.labelLarge)?.copyWith(color: p.fg(state), fontWeight: FontWeight.w700),
+          Flexible(
+            child: Text(
+              s.stateShort(utility, state),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: (dense ? text.labelMedium : text.labelLarge)?.copyWith(color: p.fg(state), fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),
@@ -81,8 +85,14 @@ class UtilityStatusTile extends StatelessWidget {
                 children: [
                   Icon(utilityIcon(utility), size: 18, color: p.fg(display)),
                   const SizedBox(width: 6),
-                  Text(s.utility(utility), style: text.labelLarge?.copyWith(color: p.fg(display))),
-                  const Spacer(),
+                  Expanded(
+                    child: Text(
+                      s.utility(utility),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.labelLarge?.copyWith(color: p.fg(display)),
+                    ),
+                  ),
                   if (status.confirmed && display != DisplayState.unknown)
                     Icon(Icons.verified_rounded, size: 18, color: p.fg(display)),
                 ],

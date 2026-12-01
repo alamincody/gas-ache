@@ -250,15 +250,14 @@ void main() {
       // Area detail with timeline and notices
       await tester.tap(find.text(bn ? 'উত্তরা' : 'Uttara').first);
       await tester.pumpAndSettle();
-      expect(find.byType(BackButton), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       // Settings
       await tester.tap(find.byTooltip(bn ? 'সেটিংস' : 'Settings'));
       await tester.pumpAndSettle();
       await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       // Area picker (follow mode)
       await tester.tap(find.text(bn ? 'এলাকা যোগ করুন' : 'Add area'));

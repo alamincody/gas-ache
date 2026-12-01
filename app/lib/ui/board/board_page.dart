@@ -148,8 +148,8 @@ class _AreaTile extends StatelessWidget {
                   Text(area.name(lang), style: text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                   Row(
                     children: [
-                      StatusPill(utility: utility, state: display, dense: true),
-                      const Spacer(),
+                      Flexible(child: StatusPill(utility: utility, state: display, dense: true)),
+                      const SizedBox(width: 4),
                       if (status.confirmed && display != DisplayState.unknown)
                         Icon(Icons.verified_rounded, size: 16, color: context.status.fg(display)),
                     ],

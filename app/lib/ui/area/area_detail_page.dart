@@ -69,27 +69,21 @@ class _AreaDetailPageState extends ConsumerState<AreaDetailPage> {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: () => showReportSheet(context, widget.areaId),
-                  icon: const Icon(Icons.campaign_rounded),
-                  label: Text(s.reportForThisArea),
-                ),
-              ),
-              if (!isHome) ...[
-                const SizedBox(width: 10),
-                OutlinedButton.icon(
-                  onPressed: () => following
-                      ? ref.read(settingsProvider.notifier).unfollow(widget.areaId)
-                      : followWithUnlock(context, ref, widget.areaId),
-                  icon: Icon(following ? Icons.notifications_active_rounded : Icons.notifications_none_rounded),
-                  label: Text(following ? s.following : s.follow),
-                ),
-              ],
-            ],
+          FilledButton.icon(
+            onPressed: () => showReportSheet(context, widget.areaId),
+            icon: const Icon(Icons.campaign_rounded),
+            label: Text(s.reportForThisArea, textAlign: TextAlign.center),
           ),
+          if (!isHome) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => following
+                  ? ref.read(settingsProvider.notifier).unfollow(widget.areaId)
+                  : followWithUnlock(context, ref, widget.areaId),
+              icon: Icon(following ? Icons.notifications_active_rounded : Icons.notifications_none_rounded),
+              label: Text(following ? s.following : s.follow),
+            ),
+          ],
           if (gasDisplay == DisplayState.low || gasDisplay == DisplayState.nai) ...[
             const SizedBox(height: 16),
             const SponsorSlot(),
@@ -167,11 +161,17 @@ class TimelineStrip extends StatelessWidget {
             const SizedBox(height: 6),
             Row(
               children: [
-                Text(s.hoursAgoAxis, style: text.bodySmall),
-                const Spacer(),
-                Text(s.clock(slots[slots.length ~/ 2].start), style: text.bodySmall),
-                const Spacer(),
-                Text(s.now, style: text.bodySmall),
+                Expanded(child: Text(s.hoursAgoAxis, style: text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Expanded(
+                  child: Text(
+                    s.clock(slots[slots.length ~/ 2].start),
+                    style: text.bodySmall,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Expanded(child: Text(s.now, style: text.bodySmall, textAlign: TextAlign.end, maxLines: 1)),
               ],
             ),
             if (!hasData) ...[
