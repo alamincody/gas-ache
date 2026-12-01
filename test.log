@@ -1,0 +1,48 @@
+00:00 +0: loading /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart
+00:00 +0: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: Fmt Bangla digits
+00:00 +1: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: Fmt clock in both languages
+00:00 +2: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: Fmt relative time
+00:00 +3: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: Fmt date parts
+00:00 +4: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: UtilityStatus.displayAt fresh status shows its state, stale shows unknown
+00:00 +5: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary no pattern before 5 days
+00:00 +6: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary median, earliest and latest across 5 days
+00:00 +7: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary returns after midnight count with the evening before
+00:00 +8: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary an On report without a prior Off/Low is not a return
+00:00 +9: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary only the first return per day counts
+00:00 +10: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary day segments cover 24 hours with gaps as unknown
+00:00 +11: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary state carries over midnight into the next day
+00:00 +12: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary future time is never painted
+00:00 +13: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary pruning drops old events and caps the count
+00:00 +14: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: gas diary diary json round-trips and rejects junk
+00:00 +15: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: area timeline always 24 slots ending with the current hour; ties go to the worse state
+00:00 +16: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: topics match the server naming and stay valid
+00:00 +17: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: topics diff only sends changes
+00:00 +18: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: widget URIs accepts only known actions and gas states
+00:00 +19: /Users/runner/work/gas-ache/gas-ache/app/test/logic_test.dart: area catalog bundled list matches the server copy and has unique ids
+00:00 +20: loading /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart
+00:01 +20: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: parsers area status tolerates junk and wrong types
+00:01 +21: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: parsers notices need the essentials and never keep unsafe links
+00:01 +22: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: parsers sponsors must be active with a safe link
+00:01 +23: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: parsers url safety
+00:01 +24: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: report errors map to friendly outcomes
+00:01 +25: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: report errors success payload parses
+00:01 +26: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: settings store defaults on first run
+00:01 +27: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: settings store round-trips and sanitises stored values
+00:01 +28: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: settings store drops unknown areas, duplicates, and extras beyond the limit
+00:01 +29: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: settings store onboarding is not complete without a valid home area
+00:01 +30: /Users/runner/work/gas-ache/gas-ache/app/test/data_test.dart: settings store cooldown counts down from the last report
+00:01 +31: loading /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart
+00:09 +31: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: onboarding: language, home area, alerts, then home
+00:12 +32: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: home shows live status with confirmations, stale data as unknown
+00:12 +33: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: reporting sends the right report, closes the sheet and starts the cooldown
+00:13 +34: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: a server cooldown is shown, not a crash
+00:14 +35: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: board lists every zone and filters by search
+00:14 +36: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: diary shows the empty state and progress
+00:15 +37: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: notices show source link and the not-affiliated note
+00:15 +38: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: Bangla is the default language
+00:15 +39: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: settings change language and alerts
+00:16 +40: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: every screen renders without overflow in Bangla
+00:17 +41: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: every screen renders without overflow in English
+00:18 +42: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: every screen renders without overflow in Bangla with large text (130%)
+00:18 +43: /Users/runner/work/gas-ache/gas-ache/app/test/app_test.dart: every screen renders without overflow onboarding in Bangla with large text
+00:19 +44: All tests passed!
