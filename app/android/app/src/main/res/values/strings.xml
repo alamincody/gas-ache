@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gas Ache?</string>
+    <string name="alert_channel_name">Gas and power alerts</string>
+    <string name="alert_channel_description">When gas or power comes back or goes out in the areas you follow</string>
+    <string name="widget_description">Gas status for your home area, with one-tap reporting</string>
+    <string name="widget_open_app">Open Gas Ache? to pick your area</string>
+    <string name="widget_gas">Gas</string>
+    <string name="widget_refresh">Refresh</string>
+</resources>

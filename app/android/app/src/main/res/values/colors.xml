@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="flame">#FFF26B1D</color>
+    <color name="navy">#FF14213D</color>
+    <color name="widget_bg">#FF14213D</color>
+    <color name="widget_text">#FFFFFFFF</color>
+    <color name="widget_text_muted">#B3FFFFFF</color>
+    <color name="ache_fg">#FF0B6E4F</color>
+    <color name="ache_bg">#FFE3F4EC</color>
+    <color name="low_fg">#FF8A5300</color>
+    <color name="low_bg">#FFFFF1D6</color>
+    <color name="nai_fg">#FFB42318</color>
+    <color name="nai_bg">#FFFDE8E7</color>
+    <color name="unknown_fg">#FF5B616E</color>
+    <color name="unknown_bg">#FFEDEEF0</color>
+	<color name="ic_launcher_background">#14213D</color>
+</resources>
